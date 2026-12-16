@@ -17,9 +17,9 @@ function storeDot(name) {
 }
 
 const CHECK_SVG =
-  '<svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>';
+  '<svg class="check" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>';
 const SHIELD_SVG =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>';
+  '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>';
 
 // "DemoStore (sample data)" → "DemoStore" for compact store tags
 const shortStore = (name) => String(name || "").replace(/\s*\(.*\)\s*$/, "");
