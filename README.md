@@ -1,26 +1,26 @@
-# Intelligent E-Commerce Price Comparison Platform
+# Kasuwa — Intelligent E-Commerce Price Comparison Platform
 
-A price comparison platform that aggregates product prices across multiple online retailers, with an intelligence layer (LLM APIs + Retrieval-Augmented Generation) arriving in Phase 3 to power natural-language product search and grounded, cited comparisons.
+A price comparison platform that aggregates product prices across multiple online retailers, with an intelligence layer (LLM APIs + Retrieval-Augmented Generation) that powers natural-language product search and grounded, cited comparisons.
 
 > **Status: Phase 3 — Intelligence Layer** ✅
 > Everything from Phases 1–2, plus: LLM query understanding with a zero-cost fast path · `/ask` RAG endpoint with grounded, cited answers · citation verification against retrieved data · daily LLM budget guard with graceful fallback · cost observability endpoint
 
 ## Why
 
-Shoppers waste time navigating multiple retail websites to find the lowest price for the same product, and traditional comparison tools rely on rigid keyword matching. This platform searches many retailers concurrently, normalizes their listings into one canonical schema, and (from Phase 3) understands natural-language queries like *"a budget phone with a good camera under ₦150,000"* — answering with real, current prices, never hallucinated ones.
+Shoppers waste time navigating multiple retail websites to find the lowest price for the same product, and traditional comparison tools rely on rigid keyword matching. This platform searches many retailers concurrently, normalizes their listings into one canonical schema, and understands natural-language queries like *"a budget phone with a good camera under ₦150,000"* — answering with real, current prices, never hallucinated ones.
 
 ## Quick start
 
 ```bash
-git clone https://github.com/Daniel-Godwin/ecommerce-price-comparison-website.git
-cd ecommerce-price-comparison-website
+git clone https://github.com/Daniel-Godwin/kasuwa.git
+cd kasuwa
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# Option A — REST API (Phase 2)
-uvicorn app.main:app --reload          # OpenAPI docs at http://localhost:8000/docs
+# Option A — website + REST API
+uvicorn app.main:app --reload          # site at http://localhost:8000, docs at /docs
 
-# Option B — Streamlit UI (Phase 1)
+# Option B — Streamlit UI
 streamlit run frontend/streamlit_app.py
 
 # Option C — full stack with PostgreSQL via Docker
@@ -35,12 +35,12 @@ Run the tests:
 pytest -q
 ```
 
-## Architecture (Phase 2)
+## Architecture
 
 ```
-Streamlit UI ─┐
-              ├→ FastAPI /api/v1: search · products · history · retailers · health
-curl/clients ─┘        │  (rate limiting · validation · CORS)
+Kasuwa website ─┐  (frontend/web, served at /)
+Streamlit UI ───┼→ FastAPI /api/v1: search · ask · products · history · retailers · health
+curl/clients ───┘      │  (rate limiting · validation · CORS)
                        ▼
                  Search service
                   ├→ Orchestrator → [ Jumia | Konga | DemoStore ] adapters
@@ -87,10 +87,17 @@ app/
 ├── config.py            # env-driven settings (pydantic-settings)
 ├── adapters/            # base.py (interface) + jumia.py, konga.py, demo.py
 ├── core/                # orchestrator, normalizer, analytics, cache
-└── schemas/             # canonical Pydantic models
+├── schemas/             # canonical Pydantic models
+├── api/                 # FastAPI routes
+├── db/                  # SQLAlchemy models, repository, session
+├── llm/                 # intent parsing, RAG, LLM client + prompts
+└── vector/              # embedder + FAISS store
+frontend/web/            # public website (HTML/CSS/JS), served by the API at /
 frontend/streamlit_app.py
-tests/                   # 25 unit/adapter/integration tests + fixtures
-.github/workflows/ci.yml # ruff + pytest on every push
+jobs/                    # scheduler + production data collector
+scripts/                 # seeding, demo-data purge, RAG eval harness
+tests/                   # unit/adapter/integration tests + fixtures
+.github/workflows/ci.yml # ruff + pytest + RAG eval on every push
 ```
 
 ## Roadmap
@@ -103,9 +110,9 @@ tests/                   # 25 unit/adapter/integration tests + fixtures
 
 Full specification: see the *Software Design & Development Documentation* (v1.0) in the project docs.
 
-## Public website (frontend-web/)
+## Public website (frontend/web/)
 
-`frontend-web/` is a standalone React (Vite) website — "Kasuwa" — that consumes the API: hero search with a live price ticker, ranked deal cards with retailer images, per-source health, and a grounded Ask-AI chat with citations. Develop with `npm run dev` (expects the API on :8000); deploys on Render as a free static site via the blueprint (set `VITE_API_BASE` to your API URL in the dashboard).
+`frontend/web/` is the public "Kasuwa" website: plain HTML, CSS and JavaScript with no build step. FastAPI serves it at the root URL and it calls the API on the same origin, so it gets hero search, ranked deal cards with retailer images, per-source health, and a grounded Ask-AI chat with citations. Run `uvicorn app.main:app --reload` and open http://localhost:8000. On Render it ships with the API service, so there is no separate static site to deploy.
 
 ### Real data in production
 
@@ -113,7 +120,7 @@ Cloud datacenter IPs are often blocked by retailers, while residential networks 
 
 ## Quality gates
 
-- `pytest -q` — 46 unit/adapter/integration tests
+- `pytest -q` — 52 unit/adapter/integration tests
 - `python -m scripts.eval_rag` — golden-set RAG evaluation: citation validity, price fidelity, budget respect, honesty on nonsense queries (pass threshold ≥ 95%; runs in CI on every push)
 
 ## Deployment
