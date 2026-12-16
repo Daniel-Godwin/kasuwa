@@ -5,19 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kasuwa — Intelligent Price Comparison</title>
   <meta name="description" content="Compare product prices across Nigerian retailers. Ask in plain language, get answers grounded in real listings." />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.jumia.com.ng" />
   <link rel="dns-prefetch" href="https://ng.jumia.is" />
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🛒</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23047857'/><path d='M11 8v16M22 8l-8 8 8 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
 </head>
 <body>
 
-<header class="site-head">
-  <div class="wordmark">Kasuwa<span class="tld">.ng</span></div>
-  <nav class="head-nav">
+<a class="skip-link" href="#search-input">Skip to search</a>
+
+<header class="site-head" id="site-head">
+  <a class="brand" href="/" aria-label="Kasuwa.ng home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="16" height="16"><path d="M11 8v16M22 8l-8 8 8 8" /></svg></span>
+    <span class="wordmark">Kasuwa<span class="tld">.ng</span></span>
+  </a>
+  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="head-nav" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="head-nav" id="head-nav">
     <a href="#ask">Ask AI</a>
     <a href="/docs" target="_blank" rel="noopener">API</a>
     <a href="https://github.com/Daniel-Godwin/ecommerce-price-comparison-website" target="_blank" rel="noopener">GitHub</a>
@@ -27,58 +36,120 @@
 <main>
   <!-- ═══════════ hero: the search IS the product ═══════════ -->
   <section class="hero">
-    <p class="eyebrow">Every market stall. One search.</p>
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Live prices from Nigerian retailers</p>
     <h1>Find the best price<br /><em>before</em> you leave the house.</h1>
-    <form id="search-form" class="search-bar" autocomplete="off">
+    <p class="hero-sub">One search across every market stall online. Real listings, real naira prices, side by side.</p>
+
+    <form id="search-form" class="search-bar" autocomplete="off" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+      <label class="sr-only" for="search-input">Search for a product</label>
       <input id="search-input" type="text" required minlength="2" maxlength="200"
              placeholder="Samsung Galaxy A15, rice cooker, HP laptop…" />
+      <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><i data-icon="x"></i></button>
+      <kbd class="kbd-hint" aria-hidden="true">/</kbd>
       <button type="submit" id="search-btn">Compare prices</button>
     </form>
-    <div class="retailer-row" id="retailer-row" aria-label="Retailers searched"></div>
+
+    <div class="quick-row" aria-label="Popular searches">
+      <span class="row-label"><i data-icon="zap"></i>Try</span>
+      <button type="button" class="quick-chip" data-q="Samsung Galaxy A15"><i data-icon="smartphone"></i>Samsung Galaxy A15</button>
+      <button type="button" class="quick-chip" data-q="Rice cooker"><i data-icon="pot"></i>Rice cooker</button>
+      <button type="button" class="quick-chip" data-q="HP laptop"><i data-icon="laptop"></i>HP laptop</button>
+      <button type="button" class="quick-chip" data-q="Infinix Hot 40"><i data-icon="smartphone"></i>Infinix Hot 40</button>
+      <button type="button" class="quick-chip" data-q="Air fryer"><i data-icon="wind"></i>Air fryer</button>
+    </div>
+
+    <div class="filter-row">
+      <span class="row-label"><i data-icon="store"></i>Stores</span>
+      <div class="retailer-row" id="retailer-row" role="group" aria-label="Retailers searched"></div>
+    </div>
   </section>
 
-  <!-- ═══════════ signature: live market ticker ═══════════ -->
-  <div class="ticker-wrap" id="ticker-wrap" hidden>
-    <div class="ticker" id="ticker"></div>
-  </div>
+  <!-- ═══════════ signature: live market feed ═══════════ -->
+  <section class="market" id="ticker-wrap" aria-label="Live market feed" hidden>
+    <div class="market-label">
+      <span class="live-dot" aria-hidden="true"></span>
+      <i data-icon="activity"></i>
+      <span>Live market</span>
+    </div>
+    <div class="ticker-viewport" id="ticker-viewport">
+      <div class="ticker" id="ticker"></div>
+    </div>
+    <button type="button" class="ticker-toggle" id="ticker-toggle" aria-pressed="false" aria-label="Pause live feed">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><rect x="7" y="5" width="3.5" height="14" rx="1" /><rect x="13.5" y="5" width="3.5" height="14" rx="1" /></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+    </button>
+  </section>
 
   <!-- ═══════════ results ═══════════ -->
   <section class="results" id="results" hidden>
+    <div class="results-head">
+      <h2 class="section-title"><span class="title-icon"><i data-icon="tag"></i></span>Best deals</h2>
+      <div class="source-row" id="source-row" aria-label="Retailer status"></div>
+    </div>
     <div class="stats-row" id="stats-row"></div>
-    <div class="source-row" id="source-row"></div>
-    <h2 class="section-title">Best deals</h2>
-    <div class="deal-grid" id="deal-grid"></div>
+    <div class="deal-grid" id="deal-grid" aria-live="polite"></div>
     <details class="all-listings" id="all-wrap" hidden>
-      <summary>All listings</summary>
+      <summary><i data-icon="table"></i>All listings <span class="summary-hint">compare every result</span></summary>
       <div class="table-scroll"><table id="all-table"></table></div>
     </details>
   </section>
 
   <section class="empty-note" id="empty-note" hidden>
-    <p>No listings found for that search. Live retailers sometimes block automated
-    traffic from cloud servers — the same search from a Nigerian connection
-    usually succeeds. Try a different product, or ask the AI below.</p>
+    <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5M8.5 11h5" /></svg>
+    <div>
+      <p class="empty-title">No listings found for that search</p>
+      <p>Live retailers sometimes block automated traffic from cloud servers. The same
+      search from a Nigerian connection usually succeeds. Try a different product, or ask the AI below.</p>
+    </div>
   </section>
 
   <!-- ═══════════ Ask AI ═══════════ -->
   <section class="ask" id="ask">
-    <h2 class="section-title">Ask in plain language</h2>
-    <p class="ask-sub">Answers are grounded in retrieved listings with citations
-      — if the data isn't there, it says so instead of guessing.</p>
-    <div class="chat" id="chat" aria-live="polite"></div>
-    <form id="ask-form" class="ask-bar" autocomplete="off">
-      <input id="ask-input" type="text" required minlength="5" maxlength="500"
-             placeholder="best phone under ₦150,000?" />
-      <button type="submit" id="ask-btn">Ask</button>
-    </form>
+    <div class="ask-card">
+      <div class="ask-head">
+        <div class="ask-title">
+          <span class="ai-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg></span>
+          <div>
+            <h2 class="section-title">Ask in plain language</h2>
+            <p class="ask-sub">Answers are grounded in retrieved listings with citations.
+              If the data isn't there, it says so instead of guessing.</p>
+          </div>
+        </div>
+        <span class="ground-badge" title="Every answer is built from real listings and cites them">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z" /><path d="m9 12 2 2 4-4" /></svg>
+          Grounded · cites sources
+        </span>
+      </div>
+
+      <div class="chat" id="chat" aria-live="polite"></div>
+
+      <div class="prompt-row" aria-label="Example questions">
+        <button type="button" class="prompt-chip" data-q="Best phone under ₦150,000?"><i data-icon="message"></i>Best phone under ₦150,000?</button>
+        <button type="button" class="prompt-chip" data-q="Cheapest rice cooker right now?"><i data-icon="message"></i>Cheapest rice cooker right now?</button>
+        <button type="button" class="prompt-chip" data-q="Which HP laptop is the best value?"><i data-icon="message"></i>Which HP laptop is the best value?</button>
+      </div>
+
+      <form id="ask-form" class="ask-bar" autocomplete="off">
+        <label class="sr-only" for="ask-input">Ask a question</label>
+        <input id="ask-input" type="text" required minlength="5" maxlength="500"
+               placeholder="best phone under ₦150,000?" />
+        <button type="submit" id="ask-btn" aria-label="Ask">
+          <span>Ask</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+      </form>
+    </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <span>Kasuwa · an intelligent price comparison platform</span>
-  <span class="foot-note">Prices come from live retailer data — the AI narrates, it never invents.</span>
+  <div class="foot-inner">
+    <span class="foot-brand"><span class="wordmark">Kasuwa<span class="tld">.ng</span></span> · an intelligent price comparison platform</span>
+    <span class="foot-note">Prices come from live retailer data. The AI narrates, it never invents.</span>
+  </div>
 </footer>
 
-<script src="/app.js"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>

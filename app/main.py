@@ -123,5 +123,20 @@ app.include_router(router)
 
 # ---- public website (served at the root URL) --------------------------------
 _WEB_DIR = Path(__file__).resolve().parents[1] / "frontend" / "web"
+
+
+class _RevalidatingStaticFiles(StaticFiles):
+    """Static files that browsers must revalidate (cheap 304 via ETag).
+
+    Without Cache-Control, browsers cache CSS/JS heuristically and can pair a
+    new index.html with an old stylesheet after a deploy.
+    """
+
+    def file_response(self, *args, **kwargs):
+        resp = super().file_response(*args, **kwargs)
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+
 if _WEB_DIR.exists():
-    app.mount("/", StaticFiles(directory=_WEB_DIR, html=True), name="web")
+    app.mount("/", _RevalidatingStaticFiles(directory=_WEB_DIR, html=True), name="web")
