@@ -74,10 +74,10 @@ def _sync_vector_index() -> None:
 
 app = FastAPI(
     title="Intelligent E-Commerce Price Comparison API",
-    version="2.0.0",
+    version="3.0.0",
     description=(
         "Multi-retailer price aggregation with persistence, price history, "
-        "and semantic product search. LLM/RAG endpoints arrive in Phase 3."
+        "semantic product search, and grounded LLM/RAG answers with citations."
     ),
     lifespan=lifespan,
 )
@@ -86,7 +86,7 @@ app = FastAPI(
 def root():
     return {
         "service": "Intelligent E-Commerce Price Comparison API",
-        "version": "2.0.0",
+        "version": "3.0.0",
         "docs": "/docs",
         "health": "/api/v1/health",
     }
