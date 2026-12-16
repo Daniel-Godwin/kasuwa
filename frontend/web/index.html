@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.jumia.com.ng" />
   <link rel="dns-prefetch" href="https://ng.jumia.is" />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23047857'/><path d='M11 8v16M22 8l-8 8 8 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
 </head>
 <body>
@@ -45,21 +45,22 @@
       <label class="sr-only" for="search-input">Search for a product</label>
       <input id="search-input" type="text" required minlength="2" maxlength="200"
              placeholder="Samsung Galaxy A15, rice cooker, HP laptop…" />
+      <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden><i data-icon="x"></i></button>
       <kbd class="kbd-hint" aria-hidden="true">/</kbd>
       <button type="submit" id="search-btn">Compare prices</button>
     </form>
 
     <div class="quick-row" aria-label="Popular searches">
-      <span class="row-label">Try</span>
-      <button type="button" class="quick-chip" data-q="Samsung Galaxy A15">Samsung Galaxy A15</button>
-      <button type="button" class="quick-chip" data-q="Rice cooker">Rice cooker</button>
-      <button type="button" class="quick-chip" data-q="HP laptop">HP laptop</button>
-      <button type="button" class="quick-chip" data-q="Infinix Hot 40">Infinix Hot 40</button>
-      <button type="button" class="quick-chip" data-q="Air fryer">Air fryer</button>
+      <span class="row-label"><i data-icon="zap"></i>Try</span>
+      <button type="button" class="quick-chip" data-q="Samsung Galaxy A15"><i data-icon="smartphone"></i>Samsung Galaxy A15</button>
+      <button type="button" class="quick-chip" data-q="Rice cooker"><i data-icon="pot"></i>Rice cooker</button>
+      <button type="button" class="quick-chip" data-q="HP laptop"><i data-icon="laptop"></i>HP laptop</button>
+      <button type="button" class="quick-chip" data-q="Infinix Hot 40"><i data-icon="smartphone"></i>Infinix Hot 40</button>
+      <button type="button" class="quick-chip" data-q="Air fryer"><i data-icon="wind"></i>Air fryer</button>
     </div>
 
     <div class="filter-row">
-      <span class="row-label">Stores</span>
+      <span class="row-label"><i data-icon="store"></i>Stores</span>
       <div class="retailer-row" id="retailer-row" role="group" aria-label="Retailers searched"></div>
     </div>
   </section>
@@ -68,6 +69,7 @@
   <section class="market" id="ticker-wrap" aria-label="Live market feed" hidden>
     <div class="market-label">
       <span class="live-dot" aria-hidden="true"></span>
+      <i data-icon="activity"></i>
       <span>Live market</span>
     </div>
     <div class="ticker-viewport" id="ticker-viewport">
@@ -82,13 +84,13 @@
   <!-- ═══════════ results ═══════════ -->
   <section class="results" id="results" hidden>
     <div class="results-head">
-      <h2 class="section-title">Best deals</h2>
+      <h2 class="section-title"><span class="title-icon"><i data-icon="tag"></i></span>Best deals</h2>
       <div class="source-row" id="source-row" aria-label="Retailer status"></div>
     </div>
     <div class="stats-row" id="stats-row"></div>
-    <div class="deal-grid" id="deal-grid"></div>
+    <div class="deal-grid" id="deal-grid" aria-live="polite"></div>
     <details class="all-listings" id="all-wrap" hidden>
-      <summary>All listings</summary>
+      <summary><i data-icon="table"></i>All listings <span class="summary-hint">compare every result</span></summary>
       <div class="table-scroll"><table id="all-table"></table></div>
     </details>
   </section>
@@ -123,9 +125,9 @@
       <div class="chat" id="chat" aria-live="polite"></div>
 
       <div class="prompt-row" aria-label="Example questions">
-        <button type="button" class="prompt-chip" data-q="Best phone under ₦150,000?">Best phone under ₦150,000?</button>
-        <button type="button" class="prompt-chip" data-q="Cheapest rice cooker right now?">Cheapest rice cooker right now?</button>
-        <button type="button" class="prompt-chip" data-q="Which HP laptop is the best value?">Which HP laptop is the best value?</button>
+        <button type="button" class="prompt-chip" data-q="Best phone under ₦150,000?"><i data-icon="message"></i>Best phone under ₦150,000?</button>
+        <button type="button" class="prompt-chip" data-q="Cheapest rice cooker right now?"><i data-icon="message"></i>Cheapest rice cooker right now?</button>
+        <button type="button" class="prompt-chip" data-q="Which HP laptop is the best value?"><i data-icon="message"></i>Which HP laptop is the best value?</button>
       </div>
 
       <form id="ask-form" class="ask-bar" autocomplete="off">
@@ -148,6 +150,6 @@
   </div>
 </footer>
 
-<script src="/app.js?v=4"></script>
+<script src="/app.js?v=6"></script>
 </body>
 </html>
